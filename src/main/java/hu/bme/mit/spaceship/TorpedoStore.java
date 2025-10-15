@@ -8,7 +8,7 @@ import java.util.Random;
 * (Deliberately contains bugs.)
 */
 public class TorpedoStore {
-  Random generator = new Random();
+  Random generator = new Random(); //done
   // rate of failing to fire torpedos [0.0, 1.0]
   private double FAILURE_RATE = 0.0; //NOSONAR
 
@@ -41,7 +41,7 @@ public class TorpedoStore {
 
     if (r >= FAILURE_RATE) {
       // successful firing
-      this.torpedoCount -= numberOfTorpedos;
+      this.torpedoCount = -numberOfTorpedos; 
       success = true;
     } else {
       // simulated failure
@@ -54,7 +54,7 @@ public class TorpedoStore {
   public boolean isEmpty(){
     return this.torpedoCount <= 0;
   }
-
+ //happy happy happy
   public int getTorpedoCount() {
     return this.torpedoCount;
   }
